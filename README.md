@@ -188,13 +188,13 @@ a copy of those scripts, kept for reference. To use the copies instead, point
 ```
 .
 ├── config                      # Main i3 config (loaded by i3)
-├── config-1                    # Older 5-workspace variant, kept for reference
+├── config.legacy               # Older 5-workspace variant, kept for reference
 ├── i3blocks.conf               # Status bar layout for i3blocks
 ├── i3blocks/                   # Copies of the stock i3blocks scripts (GPL-3)
 ├── i3lock-fancy-multimonitor/  # Lock script + overlay images ($mod+Shift+x)
 ├── status.toml                 # Alternative bar config for i3status-rust
 ├── swap.sh                     # Swap workspaces between two monitors ($mod+Shift+m)
-├── swap-legacy.py              # Legacy Python 2 version of swap.sh (used by config-1)
+├── swap-legacy.py              # Legacy Python 2 version of swap.sh (used by config.legacy)
 ├── i3.py                       # i3 IPC Python library needed by swap-legacy.py (GPL-3)
 ├── touchpad.sh                 # Toggle the synaptics touchpad
 └── i3_old_resources/           # Archive of earlier configs (Ubuntu 18.04, Booker's guide)

@@ -7,7 +7,7 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[{config,config-1,*.conf,*.sh,*.py,*.toml}]
+[{config,config.legacy,*.conf,*.sh,*.py,*.toml}]
 indent_style = space
 indent_size = 4
 
