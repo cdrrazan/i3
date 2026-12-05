@@ -1,3 +1,8 @@
+# i3status-rust configuration (https://github.com/greshake/i3status-rust).
+# Alternative to i3blocks: `config` does NOT load this file. To use it,
+# set `status_command i3status-rs ~/.config/i3/status.toml` in the bar block.
+# Uses the older (pre-0.30) config syntax with {placeholder} formats.
+
 theme = "solarized-dark"
 icons = "awesome"
 

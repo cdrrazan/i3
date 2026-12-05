@@ -8,6 +8,25 @@
 # i3 config file (v4)
 #
 # Please see https://i3wm.org/docs/userguide.html for a complete reference!
+#
+# Rajan Bhattarai's i3wm config (https://github.com/cdrrazan/i3).
+# Install: clone or symlink this repo to ~/.config/i3 so this file is
+# ~/.config/i3/config. Validate changes with `i3 -C -c ~/.config/i3/config`.
+#
+# Machine-specific values to change on a new machine:
+#   - the wallpaper image (~/Pictures/Wallpapers/pl.jpg)
+#   - `xrandr --dpi 120` (display DPI)
+#   - interface names in i3blocks.conf
+#
+# Sections: basics > launchers > focus/move > layout > workspaces >
+# app assignments > session > resize mode > colours > bar > lock >
+# autostart > hardware keys > customisation > multi-monitor.
+
+# ---------------------------------------------------------------------
+# Basics
+# ---------------------------------------------------------------------
+
+# Mod4 is the Super/Windows key.
 
 set $mod Mod4
 
@@ -39,9 +58,12 @@ bindsym $mod+Shift+q kill
 #bindsym $mod+d exec dmenu_run
 
 # start compton
+# The compositor is what makes rofi's -opacity and other transparency work.
 exec_always compton
 
 # start rofi
+# Replaces dmenu. `-show window` switches between open windows. Colours
+# reuse the $bg-color/$text-color variables defined further down.
 bindsym $mod+d exec rofi -show window -lines 2 -eh 1 -width 50 -padding 20 -opacity "100" -bw 0 -bc "$bg-color" -bg "#2f343f" -fg "$text-color" -hlbg "$bg-color" -hlfg "#9575cd" -font "monaco 12" -now
 
 # There also is the (new) i3-dmenu-desktop which only displays applications
@@ -49,7 +71,13 @@ bindsym $mod+d exec rofi -show window -lines 2 -eh 1 -width 50 -padding 20 -opac
 # installed.
 # bindsym $mod+d exec --no-startup-id i3-dmenu-desktop
 
+# ---------------------------------------------------------------------
+# Focus and movement
+# ---------------------------------------------------------------------
+
 # change focus
+# Note: j/k/l/; is shifted one key right of vim's h/j/k/l, because
+# $mod+h is used for "split horizontal" below.
 bindsym $mod+j focus left
 bindsym $mod+k focus down
 bindsym $mod+l focus up
@@ -72,6 +100,10 @@ bindsym $mod+Shift+Left move left
 bindsym $mod+Shift+Down move down
 bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
+
+# ---------------------------------------------------------------------
+# Layout
+# ---------------------------------------------------------------------
 
 # split in horizontal orientation
 bindsym $mod+h split h
@@ -97,8 +129,17 @@ bindsym $mod+space focus mode_toggle
 bindsym $mod+a focus parent
 
 # focus the child container
+# (disabled: $mod+d is taken by rofi)
 #bindsym $mod+d focus child
+
+# ---------------------------------------------------------------------
+# Workspaces
+# ---------------------------------------------------------------------
+
 # workspace setup
+# Each name ends in a Font Awesome glyph, so Font Awesome must be installed
+# for the icons to render. The names are referenced by `assign` rules below,
+# so rename a workspace here only, never in the rules.
 
 set $workspace1 "CMD  "
 set $workspace2 "Fox  "
@@ -135,7 +176,13 @@ bindsym $mod+Shift+8 move container to workspace $workspace8
 bindsym $mod+Shift+9 move container to workspace $workspace9
 bindsym $mod+Shift+0 move container to workspace $workspace10
 
+# ---------------------------------------------------------------------
+# App assignments
+# ---------------------------------------------------------------------
+
 # assign class for workspace
+# Find an app's class with `xprop`: click the window and use the second
+# string of WM_CLASS(STRING). Matching is case-sensitive.
 # Workspace 1 = Commandline apps
 assign [class="Gnome-terminal"] $workspace1
 
@@ -167,15 +214,23 @@ assign [class="Trello"] $workspace6
 #for_window [class="github desktop"] move to workspace $workspace3
 assign [class="Github Desktop"] $workspace6
 assign [class="nixnote2"] $workspace6
+# Note: this rule sends the AWS VPN client to workspace 9 (Music),
+# even though it sits in the workspace 6 block.
 assign [class="AWS VPN CLIENT"] $workspace9
-# Workspace 7 = TBDx
-# Workspace 8 = TBDx
+# Workspace 7 = TBDx (no apps assigned yet)
+# Workspace 8 = TBDx (no apps assigned yet)
 
 # Workspace 9 = Music related apps
 #assign [class="Spotify"] $workspace9
+# Spotify sets its WM_CLASS only after the window is mapped, so `assign`
+# never matches it; `for_window` reacts to the later property change.
 for_window [class="Spotify"] move to workspace $workspace9
 
-# Workspace 10 = Temporary apps
+# Workspace 10 = Temporary apps (no fixed assignments; use it for anything)
+
+# ---------------------------------------------------------------------
+# Session
+# ---------------------------------------------------------------------
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
@@ -183,6 +238,10 @@ bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
 # exit i3 (logs you out of your X session)
 bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'"
+
+# ---------------------------------------------------------------------
+# Resize mode
+# ---------------------------------------------------------------------
 
 # resize window (you can also use the mouse for that)
 mode "resize" {
@@ -210,7 +269,13 @@ mode "resize" {
 
 bindsym $mod+r mode "resize"
 
+# ---------------------------------------------------------------------
+# Colours
+# ---------------------------------------------------------------------
+
 #color variable
+# Used by the bar below and by the rofi command above (i3 substitutes
+# variables anywhere in the file, regardless of order).
 set $bg-color             #2f343f
 set $inactive-bg-color    #2f343f
 set $text-color           #f3f4f5
@@ -223,6 +288,10 @@ client.focused_inactive #333333 #5f676a #ffffff #484e50
 client.unfocused        #333333 #222222 #888888 #292d2e
 client.urgent           #2f343a #900000 #ffffff #900000
 client.placeholder      #000000 #0c0c0c #ffffff #000000
+
+# ---------------------------------------------------------------------
+# Bar
+# ---------------------------------------------------------------------
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
@@ -241,26 +310,46 @@ colors {
 		urgent_workspace   $urgent-bg-color   $urgent-bg-color   $text-color
    }
 }
+# ---------------------------------------------------------------------
+# Lock screen
+# ---------------------------------------------------------------------
+
 # i3
 # i3lock
+# The active binding runs i3lock-fancy-multimonitor/lock: it blurs a
+# screenshot and centres the lock icon on every monitor.
 #bindsym $mod+shift+x exec i3lock
-#bindsym $mod+shift+x exec i3lock -i /home/cdrrazan/Pictures/Wallpapers/i3/lock1.png
-bindsym $mod+shift+x exec /home/cdrrazan/.config/i3/i3lock-fancy-multimonitor/lock
+#bindsym $mod+shift+x exec i3lock -i ~/Pictures/Wallpapers/i3/lock1.png
+bindsym $mod+shift+x exec ~/.config/i3/i3lock-fancy-multimonitor/lock
+
+# ---------------------------------------------------------------------
+# Autostart
+# ---------------------------------------------------------------------
 
 # EXEC_ALWAYS
+# i3 runs every exec command through /bin/sh -c, so ~ in paths expands to
+# $HOME (used by the lock, swap, touchpad and wallpaper commands).
+# exec_always also reruns on every reload/restart ($mod+Shift+c / r).
 # network-manager setup
 exec_always nm-applet
 
 # clipboard manager setup
 exec_always diodon
 
+# ---------------------------------------------------------------------
+# Hardware keys
+# ---------------------------------------------------------------------
+
 # System
 # Pulse Audio controls
+# Sink 0 is the first PulseAudio output; check `pactl list short sinks` if
+# the keys change the wrong device. The trailing "#..." text is passed to
+# the shell with the command, where it is ignored as a comment.
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume 0 +5% #increase sound volume
 bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume 0 -5% #decrease sound volume
 bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute 0 toggle # mute sound
 
-# Sreen brightness controls
+# Screen brightness controls
 bindsym XF86MonBrightnessUp exec xbacklight -inc 20 # increase screen brightness
 bindsym XF86MonBrightnessDown exec xbacklight -dec 20 # decrease screen brightness
 
@@ -273,12 +362,22 @@ bindsym XF86AudioPause exec playerctl pause
 bindsym XF86AudioNext exec playerctl next
 bindsym XF86AudioPrev exec playerctl previous
 
+# ---------------------------------------------------------------------
+# Customisation
+# ---------------------------------------------------------------------
+
 # Customization
 # wallpaper setup
-exec_always feh --bg-fill /home/cdrrazan/Pictures/Wallpapers/pl.jpg
+exec_always feh --bg-fill ~/Pictures/Wallpapers/pl.jpg
 
 # screenshot
+# scrot expands $w/$h (size) and $f (file name) itself; the target folder
+# ~/Pictures/i3/Screenshot/ must already exist.
 bindsym $mod+shift+s exec scrot '%Y-%m-%d-%s_screenshot_$wx$h.jpg' -e 'mv $f ~/Pictures/i3/Screenshot/'
+
+# ---------------------------------------------------------------------
+# Multi-monitor
+# ---------------------------------------------------------------------
 
 # Workspace
 # workspace move
@@ -288,7 +387,9 @@ bindsym $mod+x move workspace to output right
 bindsym $mod+Tab workspace back_and_forth
 
 # workspace swap
-bindsym $mod+Shift+m exec /home/cdrrazan/.config/i3/swap.sh
+# swap.sh swaps the workspaces visible on two monitors (needs jq).
+bindsym $mod+Shift+m exec ~/.config/i3/swap.sh
 
 # dpi
+# Sets the X DPI for HiDPI-ish displays; adjust or remove per machine.
 exec_always xrandr --dpi 120

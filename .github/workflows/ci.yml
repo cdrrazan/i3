@@ -1,0 +1,45 @@
+# Validates the i3 config and helper scripts on every push and pull request.
+# There is no test suite: the checks are i3's own config parser, shellcheck
+# on the scripts we maintain, and syntax checks on the bundled third-party ones.
+name: CI
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+    branches: [master, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install i3 and shellcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends i3-wm shellcheck
+
+      # `i3 -C` parses the config without starting i3 and exits non-zero on errors.
+      - name: Validate i3 configs
+        run: |
+          i3 -C -c config
+          i3 -C -c config.legacy
+
+      - name: Shellcheck maintained scripts
+        run: shellcheck swap.sh touchpad.sh i3lock-fancy-multimonitor/lock
+
+      # Vendored i3blocks scripts are upstream code: syntax check only, no lint.
+      - name: Syntax-check bundled scripts
+        run: |
+          for f in i3blocks/bandwidth i3blocks/iface i3blocks/volume i3blocks/wifi; do bash -n "$f"; done
+          for f in i3blocks/disk i3blocks/load_average i3blocks/memory; do sh -n "$f"; done
+          for f in i3blocks/battery i3blocks/cpu_usage i3blocks/keyindicator \
+                   i3blocks/mediaplayer i3blocks/openvpn i3blocks/temperature; do perl -c "$f"; done
+          python3 -m py_compile i3.py swap-legacy.py
+
+      - name: Parse status.toml
+        run: python3 -c "import tomllib; tomllib.load(open('status.toml', 'rb'))"
