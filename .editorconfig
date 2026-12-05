@@ -19,7 +19,7 @@ indent_size = 2
 trim_trailing_whitespace = false
 
 # Vendored third-party files: don't impose our style on them.
-[{i3.py,i3blocks/**,i3lock-fancy-multimonitor/**,i3_old_resources/**}]
+[{i3.py,i3blocks/**,i3lock-fancy-multimonitor/**}]
 indent_style = unset
 indent_size = unset
 trim_trailing_whitespace = false

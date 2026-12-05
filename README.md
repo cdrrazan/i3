@@ -196,8 +196,7 @@ a copy of those scripts, kept for reference. To use the copies instead, point
 ├── swap.sh                     # Swap workspaces between two monitors ($mod+Shift+m)
 ├── swap-legacy.py              # Legacy Python 2 version of swap.sh (used by config.legacy)
 ├── i3.py                       # i3 IPC Python library needed by swap-legacy.py (GPL-3)
-├── touchpad.sh                 # Toggle the synaptics touchpad
-└── i3_old_resources/           # Archive of earlier configs (Ubuntu 18.04, Booker's guide)
+└── touchpad.sh                 # Toggle the synaptics touchpad
 ```
 
 ## Setup guide (step by step)
