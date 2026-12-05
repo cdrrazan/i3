@@ -80,13 +80,12 @@ sudo apt-get install i3 i3-wm i3blocks i3lock i3status rofi compton feh scrot jq
    ln -s ~/dotfiles/i3 ~/.config/i3
    ```
 
-2. **Edit the machine-specific values.** Some paths are hard-coded for the author's machine:
+2. **Edit the machine-specific values.** Script paths use `~/.config/i3/`, so they work
+   for any user once the repo is in place. These values still depend on the machine:
 
    | File | Setting | Change it to |
    |---|---|---|
-   | `config` | `/home/cdrrazan/.config/i3/i3lock-fancy-multimonitor/lock` | your home directory |
-   | `config` | `/home/cdrrazan/.config/i3/swap.sh` | your home directory |
-   | `config` | `feh --bg-fill /home/cdrrazan/Pictures/Wallpapers/pl.jpg` | your wallpaper |
+   | `config` | `feh --bg-fill ~/Pictures/Wallpapers/pl.jpg` | your wallpaper |
    | `config` | `xrandr --dpi 120` | your display's DPI |
    | `i3blocks.conf` | `[iface] instance=wlx60a4b73674eb`, `[wifi] instance=wlp3s0` | your interfaces (`ip link`) |
 

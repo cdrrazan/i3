@@ -14,7 +14,7 @@
 # ~/.config/i3/config. Validate changes with `i3 -C -c ~/.config/i3/config`.
 #
 # Machine-specific values to change on a new machine:
-#   - /home/cdrrazan/... paths (lock script, swap script, wallpaper)
+#   - the wallpaper image (~/Pictures/Wallpapers/pl.jpg)
 #   - `xrandr --dpi 120` (display DPI)
 #   - interface names in i3blocks.conf
 #
@@ -317,17 +317,18 @@ colors {
 # i3
 # i3lock
 # The active binding runs i3lock-fancy-multimonitor/lock: it blurs a
-# screenshot and centres the lock icon on every monitor. The path is
-# absolute and specific to the author's home directory.
+# screenshot and centres the lock icon on every monitor.
 #bindsym $mod+shift+x exec i3lock
-#bindsym $mod+shift+x exec i3lock -i /home/cdrrazan/Pictures/Wallpapers/i3/lock1.png
-bindsym $mod+shift+x exec /home/cdrrazan/.config/i3/i3lock-fancy-multimonitor/lock
+#bindsym $mod+shift+x exec i3lock -i ~/Pictures/Wallpapers/i3/lock1.png
+bindsym $mod+shift+x exec ~/.config/i3/i3lock-fancy-multimonitor/lock
 
 # ---------------------------------------------------------------------
 # Autostart
 # ---------------------------------------------------------------------
 
 # EXEC_ALWAYS
+# i3 runs every exec command through /bin/sh -c, so ~ in paths expands to
+# $HOME (used by the lock, swap, touchpad and wallpaper commands).
 # exec_always also reruns on every reload/restart ($mod+Shift+c / r).
 # network-manager setup
 exec_always nm-applet
@@ -367,7 +368,7 @@ bindsym XF86AudioPrev exec playerctl previous
 
 # Customization
 # wallpaper setup
-exec_always feh --bg-fill /home/cdrrazan/Pictures/Wallpapers/pl.jpg
+exec_always feh --bg-fill ~/Pictures/Wallpapers/pl.jpg
 
 # screenshot
 # scrot expands $w/$h (size) and $f (file name) itself; the target folder
@@ -387,7 +388,7 @@ bindsym $mod+Tab workspace back_and_forth
 
 # workspace swap
 # swap.sh swaps the workspaces visible on two monitors (needs jq).
-bindsym $mod+Shift+m exec /home/cdrrazan/.config/i3/swap.sh
+bindsym $mod+Shift+m exec ~/.config/i3/swap.sh
 
 # dpi
 # Sets the X DPI for HiDPI-ish displays; adjust or remove per machine.
