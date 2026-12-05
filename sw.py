@@ -1,5 +1,8 @@
 #!/usr/bin/python2.7
 # Swap workspaces on two monitors
+#
+# Legacy Python 2 version of swap.sh, bound only in config-1. Needs the
+# bundled i3.py module in the same directory. `config` uses swap.sh instead.
 import i3
 
 # collect active outputs
