@@ -1,5 +1,7 @@
 # i3 Config: i3wm Dotfiles for Ubuntu with Multi-Monitor Support
 
+[![CI](https://github.com/cdrrazan/i3/actions/workflows/ci.yml/badge.svg)](https://github.com/cdrrazan/i3/actions/workflows/ci.yml)
+
 > My i3 window manager configuration (i3wm, i3blocks, i3lock and rofi) for Ubuntu, tuned for a multi-monitor setup.
 
 These **i3wm dotfiles** turn a stock Ubuntu install into a keyboard-driven tiling
@@ -17,6 +19,7 @@ monitors. The setup was first written for Ubuntu 18.04.
 - [Workspaces](#workspaces)
 - [Status bar](#status-bar)
 - [Project structure](#project-structure)
+- [Checking changes](#checking-changes)
 - [Setup guide (step by step)](#setup-guide-step-by-step)
 - [Credits and third-party code](#credits-and-third-party-code)
 - [License](#license)
@@ -197,6 +200,19 @@ a copy of those scripts, kept for reference. To use the copies instead, point
 ├── swap-legacy.py              # Legacy Python 2 version of swap.sh (used by config.legacy)
 ├── i3.py                       # i3 IPC Python library needed by swap-legacy.py (GPL-3)
 └── touchpad.sh                 # Toggle the synaptics touchpad
+```
+
+## Checking changes
+
+CI (`.github/workflows/ci.yml`) runs these on every push and pull request. Run them
+locally before committing (needs `i3-wm` and `shellcheck`):
+
+```bash
+i3 -C -c config && i3 -C -c config.legacy
+```
+
+```bash
+shellcheck swap.sh touchpad.sh i3lock-fancy-multimonitor/lock
 ```
 
 ## Setup guide (step by step)

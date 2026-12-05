@@ -13,6 +13,7 @@
 ## Checklist
 
 - [ ] `i3 -C -c config` reports no errors
-- [ ] Changed shell scripts pass `bash -n` (and ideally `shellcheck`)
+- [ ] Changed shell scripts pass `shellcheck`
+- [ ] CI is green
 - [ ] README updated (keybindings, workspaces, dependencies) if behaviour changed
 - [ ] `CHANGELOG.md` updated under **Unreleased**
