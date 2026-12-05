@@ -1,0 +1,12 @@
+# Normalise line endings: these files are read by i3, sh and perl on Linux.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+
+# Third-party code bundled for convenience; keep it out of GitHub language stats.
+i3.py                            linguist-vendored
+i3blocks/**                      linguist-vendored
+i3lock-fancy-multimonitor/**     linguist-vendored
+i3_old_resources/**              linguist-vendored
