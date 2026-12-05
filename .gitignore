@@ -1,4 +1,4 @@
-# Python bytecode (from running sw.py / i3.py)
+# Python bytecode (from running swap-legacy.py / i3.py)
 __pycache__/
 *.py[cod]
 

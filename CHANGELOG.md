@@ -13,7 +13,7 @@ No versions have been tagged yet.
 - `.gitignore`, `.gitattributes` (LF normalisation, vendored paths) and `.editorconfig`.
 - `CODEOWNERS` and a pull request template.
 - Explanatory comments in `config`, `config-1`, `i3blocks.conf`, `status.toml`,
-  `swap.sh`, `touchpad.sh` and `sw.py`.
+  `swap.sh`, `touchpad.sh` and `swap-legacy.py`.
 
 ### Changed
 
