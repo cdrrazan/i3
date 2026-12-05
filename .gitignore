@@ -1,0 +1,14 @@
+# Python bytecode (from running sw.py / i3.py)
+__pycache__/
+*.py[cod]
+
+# Editor swap and backup files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# OS clutter
+.DS_Store
+Thumbs.db
