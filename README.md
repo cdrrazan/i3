@@ -22,6 +22,7 @@ monitors. The setup was first written for Ubuntu 18.04.
 - [Project structure](#project-structure)
 - [Checking changes](#checking-changes)
 - [Setup guide (step by step)](#setup-guide-step-by-step)
+- [Contributing](#contributing)
 - [Credits and third-party code](#credits-and-third-party-code)
 - [License](#license)
 - [Author](#author)
@@ -330,6 +331,11 @@ If the volume block shows the wrong value, use the PulseAudio mixer in the
 `[volume]` section: `command=/usr/share/i3blocks/volume 5 pulse`.
 
 </details>
+
+## Contributing
+
+Fixes and improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
+branch and commit conventions and the checks to run before opening a pull request.
 
 ## Credits and third-party code
 
