@@ -1,6 +1,7 @@
 # i3 Config: i3wm Dotfiles for Ubuntu with Multi-Monitor Support
 
 [![CI](https://github.com/cdrrazan/i3/actions/workflows/ci.yml/badge.svg)](https://github.com/cdrrazan/i3/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > My i3 window manager configuration (i3wm, i3blocks, i3lock and rofi) for Ubuntu, tuned for a multi-monitor setup.
 
@@ -21,6 +22,7 @@ monitors. The setup was first written for Ubuntu 18.04.
 - [Project structure](#project-structure)
 - [Checking changes](#checking-changes)
 - [Setup guide (step by step)](#setup-guide-step-by-step)
+- [Contributing](#contributing)
 - [Credits and third-party code](#credits-and-third-party-code)
 - [License](#license)
 - [Author](#author)
@@ -330,6 +332,11 @@ If the volume block shows the wrong value, use the PulseAudio mixer in the
 
 </details>
 
+## Contributing
+
+Fixes and improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
+branch and commit conventions and the checks to run before opening a pull request.
+
 ## Credits and third-party code
 
 This repo bundles files written by other people. They keep their original licenses:
@@ -342,8 +349,8 @@ This repo bundles files written by other people. They keep their original licens
 
 ## License
 
-This repository doesn't declare a license yet. The third-party files listed above
-are under their own licenses, given in their file headers.
+The files written for this repository are released under the [MIT License](LICENSE).
+The third-party files listed above keep their own licenses, given in their file headers.
 
 ## Author
 

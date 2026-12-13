@@ -12,3 +12,6 @@ __pycache__/
 # OS clutter
 .DS_Store
 Thumbs.db
+
+# Personal Claude Code overrides (see CLAUDE.md)
+CLAUDE.local.md
