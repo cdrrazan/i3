@@ -17,6 +17,11 @@ No versions have been tagged yet.
 - CI workflow: `i3 -C` on both configs, shellcheck on maintained scripts and
   syntax checks on bundled ones.
 - Dependabot for GitHub Actions.
+- MIT `LICENSE` for repository-authored files (bundled third-party files keep
+  their own licenses).
+- `CONTRIBUTING.md` and a Contributing section in the README.
+- `CLAUDE.md` with project commands and conventions for Claude Code.
+- License badge in the README.
 
 ### Changed
 
